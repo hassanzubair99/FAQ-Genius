@@ -31,12 +31,12 @@ export function FaqGeniusPage() {
     const [isAnalyzing, startAnalyzing] = useTransition();
     const [isGenerating, startGenerating] = useTransition();
 
-    const scrollAreaRef = useRef<HTMLDivElement>(null);
+    const scrollViewportRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (scrollAreaRef.current) {
-            scrollAreaRef.current.scrollTo({
-                top: scrollAreaRef.current.scrollHeight,
+        if (scrollViewportRef.current) {
+            scrollViewportRef.current.scrollTo({
+                top: scrollViewportRef.current.scrollHeight,
                 behavior: 'smooth',
             });
         }
@@ -155,8 +155,8 @@ export function FaqGeniusPage() {
                         <CardDescription>Chat with the AI to get answers based on your FAQ content.</CardDescription>
                     </CardHeader>
                     <CardContent className="flex-grow overflow-hidden">
-                        <ScrollArea className="h-full pr-4" viewportRef={scrollAreaRef}>
-                            <div className="space-y-6">
+                        <ScrollArea className="h-full pr-4">
+                            <div className="space-y-6" ref={scrollViewportRef}>
                                 {chatMessages.map((message) => (
                                     <div key={message.id} className={cn("flex items-start gap-3", message.role === 'user' ? "justify-end" : "justify-start")}>
                                         {message.role === 'assistant' && (
